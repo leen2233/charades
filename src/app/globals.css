@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #08080A;
+  --color-surface: #111114;
+  --color-surface-2: #1A1A1F;
+  --color-text: #EEEEF0;
+  --color-text-dim: #55555F;
+  --color-primary: #FF4757;
+  --color-primary-glow: #FF475720;
+  --color-success: #2ED573;
+  --color-skip: #A55EEA;
+  --color-remaining: #FFA502;
+  --color-border: #222228;
+}
+
+@font-face {
+  font-family: 'System';
+  src: local('.SFNSText'), local('.SFNSDisplay'), local('SFProText-Regular'), local('SegoeUI'), local('Helvetica Neue');
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes flash-green {
+  0% { background-color: #2ED57330; }
+  100% { background-color: transparent; }
+}
+
+@keyframes flash-purple {
+  0% { background-color: #A55EEA30; }
+  100% { background-color: transparent; }
+}
+
+@keyframes tick {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes countdown-pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes word-enter {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.anim-slide-up {
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-pop {
+  animation: pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-tick {
+  animation: tick 1s ease-in-out infinite;
+}
+
+.anim-countdown {
+  animation: countdown-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.anim-word {
+  animation: word-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
